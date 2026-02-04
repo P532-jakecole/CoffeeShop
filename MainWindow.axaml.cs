@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using Avalonia.Controls;
 using CoffeeShop.Models;
 
@@ -5,12 +7,14 @@ namespace CoffeeShop;
 
 public partial class MainWindow : Window
 {
+    Beverage beverage;
+
     public MainWindow()
     {
         InitializeComponent();
     }
 
-    private void Display(Beverage beverage)
+    private void Display()
     {
         OutputText.Text =
             $"{beverage.GetDescription()}\n" +
@@ -19,21 +23,61 @@ public partial class MainWindow : Window
 
     private void HouseBlend_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        Display(new HouseBlend());
+        beverage = new HouseBlend();
+        EnableCondiments();
+        Display();
     }
 
     private void DarkRoast_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        Display(new DarkRoast());
+        beverage = new DarkRoast();
+        EnableCondiments();
+        Display();
     }
 
     private void Decaf_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        Display(new Decaf());
+        beverage = new Decaf();
+        EnableCondiments();
+        Display();
     }
 
     private void Espresso_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
     {
-        Display(new Espresso());
+        beverage = new Espresso();
+        EnableCondiments();
+        Display();
+    }
+
+    private void Soy_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        beverage = new Soy(beverage);
+        Display();
+    }
+
+    private void Milk_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        beverage = new Milk(beverage);
+        Display();
+    }
+
+    private void Whip_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        beverage = new Whip(beverage);
+        Display();
+    }
+
+    private void Mocha_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        beverage = new Mocha(beverage);
+        Display();
+    }
+
+    private void EnableCondiments()
+    {
+        MilkButton.IsEnabled = true;
+        SoyButton.IsEnabled = true;
+        MochaButton.IsEnabled = true;
+        WhipButton.IsEnabled = true;
     }
 }
